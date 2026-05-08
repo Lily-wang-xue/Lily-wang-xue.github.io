@@ -1,0 +1,336 @@
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:#0a0f1e;color:#e8eaf6}
+.wrap{width:700px;margin:0 auto;padding:0 0 48px}
+.header{background:linear-gradient(135deg,#0d1f4e 0%,#1a3a7a 50%,#0d1f4e 100%);padding:40px 48px 32px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(99,160,255,0.08)}
+.header::after{content:'';position:absolute;bottom:-40px;left:-30px;width:160px;height:160px;border-radius:50%;background:rgba(99,160,255,0.05)}
+.tag{display:inline-block;background:rgba(99,160,255,0.18);border:1px solid rgba(99,160,255,0.4);color:#7eb8ff;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;letter-spacing:1px;margin-bottom:14px}
+.title{font-size:30px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px}
+.title span{color:#63a0ff}
+.subtitle{font-size:13px;color:rgba(200,210,255,0.7);margin-bottom:20px}
+.stats{display:flex;gap:24px;margin-top:20px}
+.stat{text-align:center}
+.stat-n{font-size:26px;font-weight:700;color:#63a0ff;line-height:1}
+.stat-l{font-size:11px;color:rgba(200,210,255,0.6);margin-top:3px}
+.divider{height:1px;background:rgba(99,160,255,0.15);margin:0}
+.section{padding:28px 48px 0}
+.sec-title{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.sec-dot{width:4px;height:20px;border-radius:2px}
+.sec-label{font-size:15px;font-weight:600;color:#fff;letter-spacing:.5px}
+.sec-count{font-size:11px;color:rgba(200,210,255,0.5);background:rgba(99,160,255,0.12);padding:2px 8px;border-radius:10px;margin-left:auto}
+.card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px 18px;margin-bottom:12px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px}
+.card.blue::before{background:#63a0ff}
+.card.green::before{background:#4ecca3}
+.card.amber::before{background:#f5a623}
+.card.red::before{background:#ff6b6b}
+.card.purple::before{background:#b388ff}
+.card-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.card-date{font-size:10px;font-weight:600;color:rgba(200,210,255,0.5);background:rgba(255,255,255,0.06);padding:2px 7px;border-radius:4px;white-space:nowrap;margin-top:1px}
+.card-co{font-size:13px;font-weight:600;color:#fff}
+.card-badge{font-size:10px;padding:2px 7px;border-radius:10px;white-space:nowrap;margin-left:auto}
+.badge-big{background:rgba(255,107,107,0.15);color:#ff9898;border:1px solid rgba(255,107,107,0.25)}
+.badge-mid{background:rgba(245,166,35,0.15);color:#f5c16a;border:1px solid rgba(245,166,35,0.25)}
+.badge-tech{background:rgba(99,160,255,0.15);color:#7eb8ff;border:1px solid rgba(99,160,255,0.25)}
+.badge-fund{background:rgba(78,204,163,0.15);color:#4ecca3;border:1px solid rgba(78,204,163,0.25)}
+.badge-reg{background:rgba(179,136,255,0.15);color:#b388ff;border:1px solid rgba(179,136,255,0.25)}
+.card-body{font-size:12.5px;color:rgba(200,210,255,0.82);line-height:1.75}
+.card-body strong{color:#e8eaf6;font-weight:600}
+.card-body .hi{color:#63a0ff;font-weight:600}
+.data-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.data-tag{font-size:11px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(200,210,255,0.7);padding:3px 9px;border-radius:6px}
+.trend-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:0}
+.trend-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:14px 14px 12px;text-align:center}
+.trend-icon{font-size:22px;margin-bottom:6px}
+.trend-title{font-size:12px;font-weight:600;color:#fff;margin-bottom:4px}
+.trend-desc{font-size:11px;color:rgba(200,210,255,0.55);line-height:1.5}
+.footer{padding:24px 48px;margin-top:28px;border-top:1px solid rgba(99,160,255,0.12)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center}
+.footer-left{font-size:11px;color:rgba(200,210,255,0.4)}
+.footer-logo{font-size:13px;font-weight:600;color:rgba(99,160,255,0.7)}
+</style>
+<div class="wrap">
+  <div class="header">
+    <div class="tag">AI 产业周报</div>
+    <div class="title">AI 科技产业动态<br><span>5月1日—8日</span></div>
+    <div class="subtitle">2026 年第 19 周 · 全球AI产业核心事件追踪</div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">12</div><div class="stat-l">重点事件</div></div>
+      <div class="stat"><div class="stat-n">8</div><div class="stat-l">AI巨头</div></div>
+      <div class="stat"><div class="stat-n">5</div><div class="stat-l">关注板块</div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <!-- 重磅事件 -->
+  <div class="section">
+    <div class="sec-title">
+      <div class="sec-dot" style="background:#ff6b6b"></div>
+      <div class="sec-label">重磅事件</div>
+      <div class="sec-count">4条</div>
+    </div>
+
+    <div class="card red">
+      <div class="card-top">
+        <div class="card-date">5月4日</div>
+        <div class="card-co">八大AI巨头接入五角大楼最高机密网络</div>
+        <div class="card-badge badge-big">国防·AI</div>
+      </div>
+      <div class="card-body">美国国防部与<strong>亚马逊云、谷歌、微软、英伟达、OpenAI、甲骨文、Reflection AI、SpaceX</strong> 达成协议，在最高机密 <span class="hi">IL6/IL7 网络</span>部署前沿 AI，用于作战数据合成、态势感知与决策支持，预算规模超 <span class="hi">540亿美元</span>。</div>
+      <div class="data-row">
+        <div class="data-tag">540亿美元预算</div>
+        <div class="data-tag">8家科技巨头</div>
+        <div class="data-tag">AI军事化加速</div>
+        <div class="data-tag">Anthropic被排除</div>
+      </div>
+    </div>
+
+    <div class="card red">
+      <div class="card-top">
+        <div class="card-date">5月7日</div>
+        <div class="card-co">xAI解散并入SpaceX，推出"SpaceXAI"</div>
+        <div class="card-badge badge-big">战略重组</div>
+      </div>
+      <div class="card-body">马斯克宣布 xAI 作为独立公司解散，以 <span class="hi">"SpaceXAI"</span> 品牌整合入 SpaceX，结合 Grok AI 助手与 X 平台。此前 SpaceX 已于 2026 年 2 月以 <span class="hi">2500亿美元</span>完成收购，12位联创已有9位离职。</div>
+      <div class="data-row">
+        <div class="data-tag">2500亿美元</div>
+        <div class="data-tag">马斯克AI版图重塑</div>
+        <div class="data-tag">Grok整合X平台</div>
+      </div>
+    </div>
+
+    <div class="card amber">
+      <div class="card-top">
+        <div class="card-date">5月1日</div>
+        <div class="card-co">马斯克出庭三天，索赔 OpenAI 1300亿美元</div>
+        <div class="card-badge badge-mid">监管·诉讼</div>
+      </div>
+      <div class="card-body">马斯克在联邦法庭连续作证三天，指控 <strong>OpenAI、萨姆·奥特曼、微软</strong>背叛非营利创始协议，声称自己开创了 OpenAI 理念，索赔 <span class="hi">1300亿美元</span>，要求恢复非营利治理结构。</div>
+      <div class="data-row">
+        <div class="data-tag">1300亿美元索赔</div>
+        <div class="data-tag">非营利之争</div>
+        <div class="data-tag">AI治理核心矛盾</div>
+      </div>
+    </div>
+
+    <div class="card amber">
+      <div class="card-top">
+        <div class="card-date">5月8日</div>
+        <div class="card-co">Anthropic 收入年化300亿，紧急接管 Colossus 1</div>
+        <div class="card-badge badge-mid">算力·增长</div>
+      </div>
+      <div class="card-body">Anthropic CEO 透露 Q1 收入同比增长 <span class="hi">80倍</span>，年化运行率突破 <span class="hi">300亿美元</span>。爆发式增长导致算力告急，与 SpaceX 紧急签约，接管孟菲斯 Colossus 1 数据中心，获得超 <span class="hi">22万颗英伟达 GPU、300兆瓦电力</span>。Claude 付费用户速率限制即时翻倍。</div>
+      <div class="data-row">
+        <div class="data-tag">年化300亿美元</div>
+        <div class="data-tag">22万+ GPU</div>
+        <div class="data-tag">300兆瓦算力</div>
+        <div class="data-tag">云算力稀缺警报</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模型与产品 -->
+  <div class="section" style="padding-top:24px">
+    <div class="sec-title">
+      <div class="sec-dot" style="background:#63a0ff"></div>
+      <div class="sec-label">模型发布 · 产品更新</div>
+      <div class="sec-count">4条</div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-top">
+        <div class="card-date">5月6日</div>
+        <div class="card-co">OpenAI · GPT-5.5 Instant 全量上线</div>
+        <div class="card-badge badge-tech">大模型</div>
+      </div>
+      <div class="card-body">GPT-5.5 Instant 正式取代 GPT-5.3，成为 ChatGPT <strong>全新默认模型</strong>，免费与付费用户同步升级，主打低延迟+高可靠。同步上线 <span class="hi">PDF导出</span>与 <span class="hi">GitHub连接器</span>，提升专业用户报告与代码协作效率。</div>
+      <div class="data-row">
+        <div class="data-tag">低延迟默认模型</div>
+        <div class="data-tag">PDF导出</div>
+        <div class="data-tag">GitHub连接器</div>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-top">
+        <div class="card-date">5月6日</div>
+        <div class="card-co">xAI · Grok 4.3 发布，向所有开发者开放</div>
+        <div class="card-badge badge-tech">大模型</div>
+      </div>
+      <div class="card-body">Grok 4.3 提供完整 API 访问，主要升级：<span class="hi">100万 token</span> 超长上下文、始终在线思维链推理、原生视频输入、全新语音克隆套件，API 价格较前代下调 <span class="hi">40%</span>。</div>
+      <div class="data-row">
+        <div class="data-tag">100万 token</div>
+        <div class="data-tag">原生视频理解</div>
+        <div class="data-tag">降价40%</div>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-top">
+        <div class="card-date">5月7日</div>
+        <div class="card-co">字节跳动 · Doubao-Seed-2.0-lite 全模态发布</div>
+        <div class="card-badge badge-tech">大模型</div>
+      </div>
+      <div class="card-body">火山引擎发布豆包首款<strong>全模态统一理解模型</strong>，原生支持视频、图像、音频、文本四种模态联合理解，是<span class="hi">国内首款真正全模态统一架构</span>模型。同步宣布豆包推出免费版等四档付费版本，国内大模型正式进入付费时代。</div>
+      <div class="data-row">
+        <div class="data-tag">四模态统一理解</div>
+        <div class="data-tag">国内首款全模态</div>
+        <div class="data-tag">付费化启动</div>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-top">
+        <div class="card-date">5月6日</div>
+        <div class="card-co">Anthropic · 发布10款金融AI代理，进军华尔街</div>
+        <div class="card-badge badge-tech">AI应用</div>
+      </div>
+      <div class="card-body">Anthropic 推出 <span class="hi">10款生产级金融服务AI代理模板</span>，覆盖前台交易准备和后台合规，整合 Microsoft 365，新增穆迪（覆盖6亿实体）等数据合作，剑指金融行业数字化转型。</div>
+      <div class="data-row">
+        <div class="data-tag">前后台金融场景</div>
+        <div class="data-tag">M365深度整合</div>
+        <div class="data-tag">穆迪数据接入</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 融资与国内动态 -->
+  <div class="section" style="padding-top:24px">
+    <div class="sec-title">
+      <div class="sec-dot" style="background:#4ecca3"></div>
+      <div class="sec-label">融资动态 · 国内资讯</div>
+      <div class="sec-count">4条</div>
+    </div>
+
+    <div class="card green">
+      <div class="card-top">
+        <div class="card-date">5月7日</div>
+        <div class="card-co">月之暗面（Kimi）即将完成20亿美元新融资</div>
+        <div class="card-badge badge-fund">融资</div>
+      </div>
+      <div class="card-body">本轮由<strong>美团龙珠领投</strong>，中国移动、CPE源峰等参投，投后估值突破 <span class="hi">200亿美元（约1400亿元人民币）</span>，为 Kimi 2026年内第四轮融资，累计融资超 <span class="hi">39亿美元</span>，估值较2025年11月翻超四倍。同步申请 KimiClaw 商标，硬件产品布局浮现。</div>
+      <div class="data-row">
+        <div class="data-tag">投后估值200亿美元</div>
+        <div class="data-tag">累计融资39亿美元</div>
+        <div class="data-tag">美团龙珠领投</div>
+        <div class="data-tag">KimiClaw硬件猜想</div>
+      </div>
+    </div>
+
+    <div class="card green">
+      <div class="card-top">
+        <div class="card-date">5月6日</div>
+        <div class="card-co">CopilotKit 完成2700万美元A轮，AG-UI协议</div>
+        <div class="card-badge badge-fund">融资</div>
+      </div>
+      <div class="card-body">获 <span class="hi">Glilot Capital、NFX、SignalFire</span> 支持，专注开源 AG-UI 协议（规范AI智能体与应用前端通信方式），企业客户含德国电信、Docusign、思科、标普全球，每周协议安装量达数百万次。</div>
+      <div class="data-row">
+        <div class="data-tag">2700万美元</div>
+        <div class="data-tag">AG-UI开源协议</div>
+        <div class="data-tag">Agent基础设施</div>
+      </div>
+    </div>
+
+    <div class="card purple">
+      <div class="card-top">
+        <div class="card-date">5月5日</div>
+        <div class="card-co">DeepSeek 或获国家大基金，估值450亿</div>
+        <div class="card-badge badge-reg">国内·政策</div>
+      </div>
+      <div class="card-body">消息称 <span class="hi">DeepSeek 或获国家大基金入股</span>，估值约 <span class="hi">450亿人民币</span>，标志着国家战略资本正式介入大模型赛道。叠加腾讯混元 Hy3preview 两周调用量增至10倍、登顶 OpenRouter，国产大模型生态加速成型。</div>
+      <div class="data-row">
+        <div class="data-tag">国家队入场</div>
+        <div class="data-tag">估值450亿</div>
+        <div class="data-tag">国产大模型提速</div>
+      </div>
+    </div>
+
+    <div class="card purple">
+      <div class="card-top">
+        <div class="card-date">5月3日</div>
+        <div class="card-co">欧盟AI法案正式生效 + 工信部十部门发新规</div>
+        <div class="card-badge badge-reg">监管·合规</div>
+      </div>
+      <div class="card-body">全球<strong>首部全面性AI监管框架</strong>正式落地，禁止社会评分、实时生物识别、操纵性AI；高风险领域强制合规；大模型须提交透明度报告与安全评估。同日，<strong>工信部等十部门</strong>印发《AI科技伦理审查与服务办法（试行）》，中国AI伦理治理从原则倡导转向<span class="hi">制度化硬约束</span>。</div>
+      <div class="data-row">
+        <div class="data-tag">欧盟AI法案生效</div>
+        <div class="data-tag">中国伦理审查制度化</div>
+        <div class="data-tag">出海合规成本上升</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 本周趋势 -->
+  <div class="section" style="padding-top:24px">
+    <div class="sec-title">
+      <div class="sec-dot" style="background:#b388ff"></div>
+      <div class="sec-label">本周五大趋势</div>
+    </div>
+    <div class="trend-grid">
+      <div class="trend-card">
+        <div class="trend-icon">🛡</div>
+        <div class="trend-title">AI军事化</div>
+        <div class="trend-desc">民用AI全面进入军事决策链，540亿美元重塑格局</div>
+      </div>
+      <div class="trend-card">
+        <div class="trend-icon">🔀</div>
+        <div class="trend-title">版图重组</div>
+        <div class="trend-desc">xAI并入SpaceX，马斯克AI帝国整合加速</div>
+      </div>
+      <div class="trend-card">
+        <div class="trend-icon">⚡</div>
+        <div class="trend-title">算力告急</div>
+        <div class="trend-desc">Anthropic 80倍增长，全球GPU算力缺口扩大</div>
+      </div>
+      <div class="trend-card">
+        <div class="trend-icon">💰</div>
+        <div class="trend-title">付费化启动</div>
+        <div class="trend-desc">豆包开启付费模式，国产AI告别免费时代</div>
+      </div>
+      <div class="trend-card">
+        <div class="trend-icon">📋</div>
+        <div class="trend-title">强监管时代</div>
+        <div class="trend-desc">中欧同步收紧，合规成为出海第一门槛</div>
+      </div>
+      <div class="trend-card">
+        <div class="trend-icon">🏭</div>
+        <div class="trend-title">国家队入场</div>
+        <div class="trend-desc">国家大基金布局DeepSeek，战略资本加速</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 关注板块 -->
+  <div class="section" style="padding-top:24px">
+    <div class="sec-title">
+      <div class="sec-dot" style="background:#f5a623"></div>
+      <div class="sec-label">投资关注板块</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="background:rgba(99,160,255,0.06);border:1px solid rgba(99,160,255,0.15);border-radius:10px;padding:14px 16px">
+        <div style="font-size:12px;font-weight:600;color:#63a0ff;margin-bottom:6px">AI算力·GPU</div>
+        <div style="font-size:11.5px;color:rgba(200,210,255,0.7);line-height:1.7">Anthropic算力爆发、五角大楼军事AI采购，英伟达GPU需求持续旺盛；国内算力基础设施投资加速</div>
+      </div>
+      <div style="background:rgba(78,204,163,0.06);border:1px solid rgba(78,204,163,0.15);border-radius:10px;padding:14px 16px">
+        <div style="font-size:12px;font-weight:600;color:#4ecca3;margin-bottom:6px">大模型·AI应用</div>
+        <div style="font-size:11.5px;color:rgba(200,210,255,0.7);line-height:1.7">月之暗面估值200亿美元，DeepSeek获国家战略布局；豆包付费化开启国产模型商业变现新阶段</div>
+      </div>
+      <div style="background:rgba(245,166,35,0.06);border:1px solid rgba(245,166,35,0.15);border-radius:10px;padding:14px 16px">
+        <div style="font-size:12px;font-weight:600;color:#f5c16a;margin-bottom:6px">AI金融·合规科技</div>
+        <div style="font-size:11.5px;color:rgba(200,210,255,0.7);line-height:1.7">Anthropic进军华尔街，欧盟AI法案+国内伦理审查双重合规压力推动AI治理服务商机遇</div>
+      </div>
+      <div style="background:rgba(179,136,255,0.06);border:1px solid rgba(179,136,255,0.15);border-radius:10px;padding:14px 16px">
+        <div style="font-size:12px;font-weight:600;color:#b388ff;margin-bottom:6px">AI Agent·基础设施</div>
+        <div style="font-size:11.5px;color:rgba(200,210,255,0.7);line-height:1.7">CopilotKit AG-UI协议获资本认可；智能体通信标准化赛道受关注，AI应用层基础设施价值凸显</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">数据来源：CSDN · AIBase · AI Top100 · aibars.net · 公开报道 | 仅供参考</div>
+      <div class="footer-logo">AI 产业周报</div>
+    </div>
+  </div>
+</div>
